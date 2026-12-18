@@ -370,12 +370,12 @@ function NewsBlock() {
           </div>
         </Reveal>
         <ul style={{ listStyle: "none" }}>
-          {NEWS.slice(0, 5).map((n, i) => (
+          {NEWS.slice(0, 3).map((n, i) => (
             <Reveal key={i} delay={Math.min(i + 1, 4)} as="li">
               <a href={`#news/${n.id}`} onClick={(e) => { e.preventDefault(); window.__setRoute?.(`news/${n.id}`); }} className="news-item" style={{
                 display: "grid", gridTemplateColumns: "130px 100px 1fr", gap: 20, alignItems: "center",
                 padding: "22px 0", borderTop: "1px solid var(--line)",
-                borderBottom: i === 4 ? "1px solid var(--line)" : "none",
+                borderBottom: i === Math.min(NEWS.length, 3) - 1 ? "1px solid var(--line)" : "none",
               }}>
                 <span className="en" style={{ fontSize: 13, color: "var(--ink-2)", fontWeight: 600 }}>{n.date}</span>
                 <span style={{ fontSize: 11, padding: "4px 14px", background: "var(--bg-2)", borderRadius: 999, justifySelf: "start" }}>{n.cat}</span>
